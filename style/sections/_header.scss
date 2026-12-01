@@ -8,6 +8,11 @@
     // display: flex;
     // justify-content: center;
 }
+
+.burger {
+    display: none;
+}
+
 .list-button {
     display: flex;
     align-items: center;
@@ -59,8 +64,12 @@
 
 @media (hover: hover) {
     .anchor-link:hover {
-    background-color: variables.$buttonColor;
-    color: black;
+        background-color: variables.$buttonColor;
+        color: black;
+    }
+    .logo:hover {
+        background-color: transparent;
+        color: white;
     }
 }
 
@@ -76,5 +85,10 @@
 
     .logo {
         padding: 12px 15px;
+    }
+
+    .burger {
+        background-color: aqua;
+        display: flex;
     }
 }
