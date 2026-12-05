@@ -13,12 +13,6 @@
     border-radius: 90px;
 }
 
-
-
-.burger {
-    display: none;
-}
-
 .list-button {
     display: flex;
     align-items: center;
@@ -65,6 +59,65 @@
     display: none;
 }
 
+
+.burger {
+    display: none;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 7px;
+    width: 72px;
+    height: 72px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 50%;
+    background: variables.$buttonColor;
+    color: #080c14;
+    cursor: pointer;
+}
+.burger i {
+    display: block;
+    height: 3px;
+    border-radius: 3px;
+    background: currentColor;
+    transition: width .25s ease, transform .3s ease, opacity .2s ease;
+}
+.burger i:nth-child(1) {
+    width: 32px;
+}
+.burger i:nth-child(2) {
+    width: 22px;
+}
+.burger i:nth-child(3) {
+    width: 14px;
+}
+.burger:hover i,
+.burger:focus-visible i,
+.burger.open i {
+    width: 32px;
+}
+.burger.open i:nth-child(1) {
+    transform: translateY(10px) rotate(45deg);
+}
+.burger.open i:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+}
+.burger.open i:nth-child(3) {
+    transform: translateY(-10px) rotate(-45deg);
+}
+.burger:focus-visible {
+    outline: 3px solid #080c14;
+    outline-offset: 3px;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+    .burger i {
+        transition: none;
+    }
+}
+
 @media (hover: hover) {
     .anchor-link:hover {
         background-color: variables.$buttonColor;
@@ -91,10 +144,7 @@
     }
 
     .burger {
-        background-color: aqua;
         display: flex;
-        width: 50px;
-        height: 50px;
     }
 
     .logo--mobile {
@@ -111,5 +161,11 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 0 15px;
     }
 }
