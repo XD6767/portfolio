@@ -45,6 +45,7 @@
     font-family: Arial, Helvetica, sans-serif;
     width: 100%;
     height: 100%;
+    text-transform: capitalize;
 }
 
 .logo {
@@ -130,21 +131,40 @@
 }
 
 @media (max-width: 1024px) {
+
     .list-button {
         gap: 5px;
+        // display: none;
+        height: 0;
+        transition: 0.5s;
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        bottom: -8px;
+        right: 0;
+        transform: translateY(100%);
+        background-color: variables.$navColor;
+        border-radius: 30px 30px 30px 30px;
+        width: 40vw;
+        overflow: hidden;
+    }
+
+    .list-button.open {
+        height: auto;
+    }
+    
+    .list-button.open .list-button__item--wrapper-logo {
+        display: none;
     }
 
     .anchor-link {
         padding: 12px 10px;
-        font-size: 14px;
-    }
-
-    .logo {
-
+        font-size: 20px;
     }
 
     .burger {
         display: flex;
+        z-index: 2;
     }
 
     .logo--mobile {
@@ -153,14 +173,15 @@
         justify-content: flex-start;
     }
 
-    .list-button {
-        display: none;
-    }
-
     .nav {
         display: flex;
         justify-content: space-between;
         align-items: center;
+        position: relative;
+    }
+
+    .header {
+        padding: 10px 0;
     }
 }
 
