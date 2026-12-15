@@ -9,51 +9,53 @@
 <body>
     <header class="header">
         <div class="container">
-            <nav class="nav">
+            <nav class="nav" id="nav">
                 <a href="" class="logo logo--mobile">
                     <img src="./images/logo.svg" alt="">
                 </a>
                 <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
-                <ul class="list-button" id="list-button">
-                    <li class="list-button__item">
-                        <a href="" class="anchor-link anchor-link--active">
-                            <span class="anchor-link__text">home</span>
-                        </a>
-                    </li>
-                    <li class="list-button__item">
-                        <a href="" class="anchor-link">
-                            <span class="anchor-link__text">about</span>
-                        </a>
-                    </li>
-                    <li class="list-button__item">
-                        <a href="" class="anchor-link">
-                            <span class="anchor-link__text">service</span>
-                        </a>
-                    </li>
-                    <li class="list-button__item list-button__item--wrapper-logo">
-                        <a href="" class="logo">
-                            <img src="./images/logo.svg" alt="">
-                        </a>
-                    </li>
-                    <li class="list-button__item">
-                        <a href="" class="anchor-link">
-                            <span class="anchor-link__text">resume</span>
-                        </a>
-                    </li>
-                    <li class="list-button__item">
-                        <a href="" class="anchor-link">
-                            <span class="anchor-link__text">project</span>
-                        </a>
-                    </li>
-                    <li class="list-button__item">
-                        <a href="" class="anchor-link">
-                            <span class="anchor-link__text">contact</span>
-                        </a>
-                    </li>
-                </ul>
+                <div class="wrapper-list-button" id="list-button">
+                    <ul class="list-button">
+                        <li class="list-button__item">
+                            <a href="" class="anchor-link anchor-link--active">
+                                <span class="anchor-link__text">home</span>
+                            </a>
+                        </li>
+                        <li class="list-button__item">
+                            <a href="" class="anchor-link">
+                                <span class="anchor-link__text">about</span>
+                            </a>
+                        </li>
+                        <li class="list-button__item">
+                            <a href="" class="anchor-link">
+                                <span class="anchor-link__text">service</span>
+                            </a>
+                        </li>
+                        <li class="list-button__item list-button__item--wrapper-logo">
+                            <a href="" class="logo">
+                                <img src="./images/logo.svg" alt="">
+                            </a>
+                        </li>
+                        <li class="list-button__item">
+                            <a href="" class="anchor-link">
+                                <span class="anchor-link__text">resume</span>
+                            </a>
+                        </li>
+                        <li class="list-button__item">
+                            <a href="" class="anchor-link">
+                                <span class="anchor-link__text">project</span>
+                            </a>
+                        </li>
+                        <li class="list-button__item">
+                            <a href="" class="anchor-link">
+                                <span class="anchor-link__text">contact</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="fade-block" id="fade-block"></div>
             </nav>
         </div>
-        
         <script src="./scripts/mobile-menu.js" ></script>
     </header>
 </body>

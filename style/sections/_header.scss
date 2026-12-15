@@ -112,6 +112,10 @@
     outline-offset: 3px;
 }
 
+.fade-block {
+    display: none;
+}
+
 
 @media (prefers-reduced-motion: reduce) {
     .burger i {
@@ -132,34 +136,67 @@
 
 @media (max-width: 1024px) {
 
-    .list-button {
-        gap: 5px;
-        // display: none;
-        height: 0;
-        transition: 0.5s;
-        display: flex;
-        flex-direction: column;
+    .nav::after {
+        content: '';
+        display: block;
+        position: absolute;
+        background-color: variables.$transparentGreen;
+        height: 80vh;
+        width: 0;
+        bottom: -8px;
+        right: 0;
+        transition: 0.5s ease 0.1s;
+        transform: translateY(100%) translateZ(-1px);
+        z-index: -2;
+        border-radius: 30px;
+        backdrop-filter: blur(5px);
+    }
+
+    .nav.open::after {
+        width: 100%;
+    }
+
+    .wrapper-list-button {
+        overflow: hidden;
         position: absolute;
         bottom: -8px;
         right: 0;
+        width: 0;
+        height: 80vh;
+        transition: 0.5s;
         transform: translateY(100%);
-        background-color: variables.$navColor;
-        border-radius: 30px 30px 30px 30px;
-        width: 40vw;
-        overflow: hidden;
     }
 
-    .list-button.open {
-        height: auto;
+    .list-button {
+        gap: 30px;
+        padding: 0 20px;
+        // display: none;
+        height: 100%;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        background-color: variables.$navColor;
+        border-radius: 30px 30px 30px 30px;
+    }
+
+    .list-button__item {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .wrapper-list-button.open {
+        width: 65%;
     }
     
-    .list-button.open .list-button__item--wrapper-logo {
+    .list-button__item--wrapper-logo {
         display: none;
     }
 
     .anchor-link {
-        padding: 12px 10px;
-        font-size: 20px;
+        padding: 12px 30px;
+        font-size: 24px;
+        font-weight: 600;
+        border: 2px solid variables.$buttonColor;
     }
 
     .burger {
@@ -188,5 +225,11 @@
 @media (max-width: 768px) {
     .container {
         padding: 0 15px;
+    }
+}
+
+@media (max-width: 550px) {
+    .wrapper-list-button {
+        height: 80vh;
     }
 }
